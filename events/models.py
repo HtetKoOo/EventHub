@@ -11,7 +11,8 @@ class EventQuerySet(models.QuerySet):
         """Fixes N+1: JOIN category & organizer, prefetch attendees in 1 extra query."""
         return (self.select_related("category", "organizer")
                     .prefetch_related("attendees")
-                    .annotate(attendee_count=Count("attendees", distinct=True)))
+                    .annotate(attendee_count=Count("attendees", distinct=True))
+                    .order_by("start_date", "id"))
 
     def cheap_or_webdev(self):
         """price < 50.00 OR category slug == 'web-dev' (Q objects)."""
